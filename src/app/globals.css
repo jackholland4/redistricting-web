@@ -1,26 +1,43 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'maplibre-gl/dist/maplibre-gl.css';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dem: #3355AA;
+  --rep: #CC4433;
+  --sidebar-bg: #0d0d11;
+  --panel-bg: rgba(13, 13, 17, 0.94);
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #e2e2e8;
+  --text-muted: #888896;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #0d0d11;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.maplibregl-ctrl-logo { display: none !important; }
+.maplibregl-ctrl-attrib { font-size: 10px !important; opacity: 0.35 !important; }
+.maplibregl-ctrl-attrib-inner a { color: #888 !important; }
+.maplibregl-ctrl-group {
+  background: rgba(20, 20, 26, 0.9) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
 }
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+.maplibregl-ctrl-group button:hover { background: rgba(255,255,255,0.06) !important; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
